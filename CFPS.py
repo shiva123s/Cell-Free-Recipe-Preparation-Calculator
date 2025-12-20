@@ -47,9 +47,9 @@ TARGET_RNA_NM = 75.0
 # Format: {Name: [Target_M, Stock_M, Display_Unit]}
 TARGETS = {
     "MgCl2":              {"target": 0.0009, "stock": 0.05, "unit": "mM"}, # 0.9mM / 50mM
-    "HEPES":              {"target": 0.015,  "stock": 1.0,  "unit": "M"},  # 15mM / 1M
-    "KCl":                {"target": 0.09,   "stock": 2.0,  "unit": "M"},  # 90mM / 2M
-    "Creatine Phosphate": {"target": 0.02,   "stock": 1.0,  "unit": "M"},  # 20mM / 1M
+    "HEPES":              {"target": 0.015,  "stock": 1.0,  "unit": "mM"},  # 15mM / 1M
+    "KCl":                {"target": 0.09,   "stock": 2.0,  "unit": "mM"},  # 90mM / 2M
+    "Creatine Phosphate": {"target": 0.02,   "stock": 1.0,  "unit": "mM"},  # 20mM / 1M
     "PEG 8000":           {"target": 1.0,    "stock": 15.0, "unit": "%"}   # 1% / 15%
 }
 
@@ -100,8 +100,8 @@ if st.sidebar.button("Calculate Volumes"):
                 s_disp = f"{data['stock']:.0f}%"
                 t_disp = f"{data['target']:.0f}%"
             else:
-                s_disp = f"{data['stock']} M"
-                t_disp = f"{data['target']} M"
+                s_disp = f"{data['stock']} mM"
+                t_disp = f"{data['target']} mM"
 
             vol_reagents_sum += vol
             results.append({
