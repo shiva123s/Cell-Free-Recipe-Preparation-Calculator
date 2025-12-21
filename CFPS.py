@@ -80,7 +80,7 @@ if st.sidebar.button("Calculate Volumes"):
         # Add RNA Row
         results.append({
             "Component": "RNA Template",
-            "Stock Conc": f"{rna_c1_nm:.1f} nM",
+            "Stock Conc": f"{rna_c1_nm:.1f} M",
             "Target Conc": f"{TARGET_RNA_NM} nM",
             "Volume (µL)": vol_rna
         })
@@ -94,7 +94,7 @@ if st.sidebar.button("Calculate Volumes"):
             
             # Formatting for display
             if data['unit'] == 'mM':
-                s_disp = f"{data['stock']*1000:.0f} mM"
+                s_disp = f"{data['stock']*1000:.0f} M"
                 t_disp = f"{data['target']*1000:.1f} mM"
             elif data['unit'] == '%':
                 s_disp = f"{data['stock']:.0f}%"
