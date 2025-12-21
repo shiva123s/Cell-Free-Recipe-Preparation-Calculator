@@ -47,9 +47,9 @@ TARGET_RNA_NM = 75.0
 # Format: {Name: [Target_M, Stock_M, Display_Unit]}
 TARGETS = {
     "MgCl2":              {"target": 0.0009, "stock": 0.05, "unit": "mM"}, # 0.9mM / 50mM
-    "HEPES":              {"target": 0.015,  "stock": 1.0,  "unit": "mM"},  # 15mM / 1M
-    "KCl":                {"target": 0.09,   "stock": 2.0,  "unit": "mM"},  # 90mM / 2M
-    "Creatine Phosphate": {"target": 0.02,   "stock": 1.0,  "unit": "mM"},  # 20mM / 1M
+    "HEPES":              {"target": 0.015,  "stock": 1.0,  "unit": "M"},  # 15mM / 1M
+    "KCl":                {"target": 0.09,   "stock": 2.0,  "unit": "M"},  # 90mM / 2M
+    "Creatine Phosphate": {"target": 0.02,   "stock": 1.0,  "unit": "M"},  # 20mM / 1M
     "PEG 8000":           {"target": 1.0,    "stock": 15.0, "unit": "%"}   # 1% / 15%
 }
 
@@ -80,7 +80,7 @@ if st.sidebar.button("Calculate Volumes"):
         # Add RNA Row
         results.append({
             "Component": "RNA Template",
-            "Stock Conc": f"{rna_c1_nm:.1f} M",
+            "Stock Conc": f"{rna_c1_nm:.1f} nM",
             "Target Conc": f"{TARGET_RNA_NM} nM",
             "Volume (µL)": vol_rna
         })
@@ -93,15 +93,21 @@ if st.sidebar.button("Calculate Volumes"):
             vol = (data['target'] / data['stock']) * final_vol_ul
             
             # Formatting for display
-            if data['unit'] == 'mM':
-                s_disp = f"{data['stock']*1000:.0f} M"
+            if name == "MgCl2":
+                # Exception 1: MgCl2 (Show both in mM)
+                s_disp = f"{data['stock']*1000:.0f} mM"
                 t_disp = f"{data['target']*1000:.1f} mM"
+            
             elif data['unit'] == '%':
+                # Exception 2: PEG (Show in %)
                 s_disp = f"{data['stock']:.0f}%"
                 t_disp = f"{data['target']:.0f}%"
+            
             else:
-                s_disp = f"{data['stock']} mM"
-                t_disp = f"{data['target']} mM"
+                # Standard Rule: Stock in M, Target in mM
+                # (Applied to HEPES, KCl, Creatine Phosphate)
+                s_disp = f"{data['stock']:.1f} M"        # Stock as Molar
+                t_disp = f"{data['target']*1000:.1f} mM" # Target as millimolar
 
             vol_reagents_sum += vol
             results.append({
